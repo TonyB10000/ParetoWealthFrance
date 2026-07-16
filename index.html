@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The T-Level Wealth Pump Architecture - France</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 2.2rem;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 1.2rem;
+            color: #555;
+        }
+        .chart-container {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border: 1px solid #e9ecef;
+        }
+        .cards-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 25px;
+            flex: 1;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .card.apex { background-color: #fff5f5; border: 1px solid #ffe3e3; }
+        .card.upper { background-color: #f4f8ff; border: 1px solid #e3eeff; }
+        .card.masses { background-color: #f4fff8; border: 1px solid #e3ffed; }
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.3rem;
+            border-bottom: 2px solid rgba(0,0,0,0.1);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .card.apex h3 { color: #b30000; }
+        .card.upper h3 { color: #08519c; }
+        .card.masses h3 { color: #006d2c; }
+        
+        .level {
+            margin-bottom: 15px;
+        }
+        .level strong {
+            display: block;
+            font-size: 1.05rem;
+            margin-bottom: 3px;
+        }
+        .level p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #555;
+        }
+        /* Level Colors */
+        .t0 { color: #b30000; }
+        .t1 { color: #e34a33; }
+        .t2 { color: #fc8d59; }
+        .t3 { color: #2171b5; }
+        .t4 { color: #08519c; }
+        .t5 { color: #74c476; }
+        .t6 { color: #006d2c; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>The T-Level Wealth Pump Architecture</h1>
+        <p>Tracking the Squeeze of the Middle & Working Classes (1850 - 2026) &mdash; <strong>FRANCE</strong></p>
+    </div>
+
+    <div class="chart-container">
+        <canvas id="wealthChart" height="120"></canvas>
+    </div>
+
+    <div class="cards-container">
+        <div class="card apex">
+            <h3>The Apex</h3>
+            <div class="level">
+                <strong class="t0">T-0: Pump Controllers (0.1%)</strong>
+                <p>Global luxury conglomerate families, mega-retail heirs, and legacy capital holders.</p>
+            </div>
+            <div class="level">
+                <strong class="t1">T-1: The Immune System (0.9%)</strong>
+                <p>Top echelon of the state apparatus, elite Grandes Écoles alumni networks, and corporate directors.</p>
+            </div>
+        </div>
+
+        <div class="card upper">
+            <h3>The Upper Echelons</h3>
+            <div class="level">
+                <strong class="t2">T-2: Direct Beneficiaries (4%)</strong>
+                <p>High-level tech and aerospace executives, senior state administrators, and prime Parisian property owners.</p>
+            </div>
+            <div class="level">
+                <strong class="t3">T-3: The Upper Middle (15%)</strong>
+                <p>The secure professional class (Cadres) and tenured public sector managers with highly protected pensions.</p>
+            </div>
+        </div>
+
+        <div class="card masses">
+            <h3>The Siphoned Masses</h3>
+            <div class="level">
+                <strong class="t4">T-4: The Squeezed Middle (30%)</strong>
+                <p>Provincial middle-class workers facing rising living costs, acting as the primary tax base buffering the welfare state.</p>
+            </div>
+            <div class="level">
+                <strong class="t5">T-5: The Working Class (30%)</strong>
+                <p>Industrial and service workers on temporary contracts (CDD) struggling to enter the protected labor market.</p>
+            </div>
+            <div class="level">
+                <strong class="t6">T-6: The Base (20%)</strong>
+                <p>Marginalized suburban (banlieue) populations and structural unemployed surviving on the social safety net (RSA).</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const ctx = document.getElementById('wealthChart').getContext('2d');
+
+    const data = {
+        labels: ['1850', '1914', '1945', '1975', '1990', '2010', '2026'],
+        datasets: [
+            {
+                label: 'T-6: The Base (Bottom 20%)',
+                data: [2, 1, 5, 6, 5, 4, 3],
+                backgroundColor: '#006d2c',
+                fill: true
+            },
+            {
+                label: 'T-5: The Working Class (Next 30%)',
+                data: [5, 4, 15, 22, 18, 15, 12],
+                backgroundColor: '#74c476',
+                fill: true
+            },
+            {
+                label: 'T-4: The Squeezed Middle (Next 30%)',
+                data: [10, 8, 25, 30, 28, 25, 24],
+                backgroundColor: '#08519c',
+                fill: true
+            },
+            {
+                label: 'T-3: The Upper Middle (Next 15%)',
+                data: [13, 12, 20, 22, 24, 25, 25],
+                backgroundColor: '#6baed6',
+                fill: true
+            },
+            {
+                label: 'T-2: Direct Beneficiaries (Next 4%)',
+                data: [20, 20, 15, 12, 14, 16, 17],
+                backgroundColor: '#fc8d59',
+                fill: true
+            },
+            {
+                label: 'T-1: The Immune System (Next 0.9%)',
+                data: [25, 25, 12, 5, 7, 9, 10],
+                backgroundColor: '#e34a33',
+                fill: true
+            },
+            {
+                label: 'T-0: Pump Controllers (Top 0.1%)',
+                data: [25, 30, 8, 3, 4, 6, 9],
+                backgroundColor: '#b30000',
+                fill: true
+            }
+        ]
+    };
+
+    const config = {
+        type: 'line',
+        data: data,
+        options: {
+            responsive: true,
+            plugins: {
+                title: {
+                    display: false
+                },
+                tooltip: {
+                    mode: 'index',
+                    callbacks: {
+                        label: function(context) {
+                            return context.dataset.label + ': ' + context.parsed.y + '%';
+                        }
+                    }
+                },
+                legend: {
+                    position: 'right',
+                    reverse: true,
+                    labels: {
+                        usePointStyle: true,
+                        padding: 20,
+                        font: { size: 13 }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    stacked: true,
+                    title: {
+                        display: true,
+                        text: 'Year',
+                        font: { weight: 'bold', size: 14 }
+                    },
+                    grid: { display: false }
+                },
+                y: {
+                    stacked: true,
+                    min: 0,
+                    max: 100,
+                    title: {
+                        display: true,
+                        text: 'Percentage of Total True Wealth (%)',
+                        font: { weight: 'bold', size: 14 }
+                    },
+                    ticks: {
+                        callback: function(value) {
+                            return value + '%';
+                        }
+                    }
+                }
+            },
+            interaction: {
+                mode: 'nearest',
+                axis: 'x',
+                intersect: false
+            }
+        }
+    };
+
+    new Chart(ctx, config);
+</script>
+
+</body>
+</html>
